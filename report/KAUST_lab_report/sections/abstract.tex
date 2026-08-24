@@ -1,0 +1,29 @@
+% Cover-page abstract. Plain text only — no \section, no \newpage.
+Duvallet et al.\ (2017) pooled 28 case--control gut microbiome studies and
+reported 51 bacterial genera forming a shared cross-disease response. That
+conclusion rests on \emph{vote counting}: tallying how many studies cross a
+significance threshold. Vote counting discards effect magnitude and cannot
+distinguish studies that agree from studies that contradict one another. We
+first reproduce the original analysis exactly---all 30 case--control
+comparisons match the published q-values to $10^{-6}$, and both published
+genus lists reproduce at 100\%---then re-analyse the same data using
+random-effects meta-analysis of standardised effect sizes. Pooling identifies
+43 shared genera against the paper's 51, and reports a quantity the original
+method cannot: between-study heterogeneity. Median $I^2$ is 73\% across all
+genera and 84\% among those the paper designates as shared, meaning 49 of its
+51 shared genera rest on studies that substantially disagree. A sensitivity
+analysis shows only 15 of our 43 survive once two datasets sharing control
+samples with two others are removed, a loss far larger than removing any
+random pair. In parallel, a global cross-cohort classifier is weak (mean AUC 0.599) and
+essentially blind to disease-specific information (removing an entire disease
+changes it by $-0.017$), yet where a real signal exists a specialist recovers
+it: a CRC model reaches 0.763 on a cohort no model has seen, against 0.653 for
+the general model. HIV transfers below chance because its cohort effect sizes
+are negatively correlated ($r = -0.42$); we trace this to a lifestyle
+confounder, with \emph{Bacteroides} differing by risk group at $g = -1.84$
+among HIV-negative participants---larger than, and opposite to, the apparent HIV
+effect. From healthy control samples alone, a classifier identifies the 16S
+region used with 76\% accuracy against a 44\% baseline. We also document an unreported edge case in the original
+Stouffer implementation that inverts one genus's direction. The published
+findings are not wrong, but the evidence supporting them is weaker than a
+count of significant studies implies.

@@ -1,0 +1,83 @@
+\section{Introduction}
+
+\subsection{Motivation}
+
+The human gut contains trillions of bacteria, collectively the gut microbiome,
+and its composition shifts in many diseases. Over the past fifteen years
+dozens of research groups have investigated this the same way: recruit
+patients with some condition, recruit healthy controls, sequence the bacterial
+16S rRNA gene from stool samples, and ask which bacteria differ between the
+groups.
+
+The difficulty is that individual studies are small and disagree. One cohort
+might enrol 40 patients in France, another 300 in China, with different diets,
+different DNA extraction kits, different sequencing platforms and different
+regions of the 16S gene amplified. The field accumulated many individual
+results and little consensus.
+
+\citet{duvallet2017} addressed this by reprocessing 28 published case--control
+studies through a single uniform pipeline---identical OTU definitions,
+identical reference database---and asking whether some bacteria shift in
+\emph{every} disease: a general signature of ill health rather than a
+disease-specific one. The paper reports 51 such genera and is widely cited.
+
+\subsection{Problem statement}
+
+The paper's conclusion depends on how the per-study results are combined.
+For each genus it asked, study by study, whether the difference between
+patients and controls reached $q < 0.05$, and then counted the studies that
+did. A genus significant in at least two \emph{different diseases} was
+designated part of the shared response. This procedure is known as
+\textbf{vote counting}.
+
+Vote counting discards information in two specific ways.
+
+First, it cannot detect consistent weak evidence. Four studies each finding
+the same modest effect, each individually short of significance, cast zero
+votes between them and the genus never appears in the results. Combined
+properly the same data can be clearly significant. The bias runs against small
+cohorts, which is most of this dataset.
+
+Second, and more importantly for a claim about a \emph{shared} response, it
+cannot distinguish agreement from contradiction. Two genera both ``significant
+in two studies'' are treated identically whether their studies agree closely or
+point in opposite directions. Whether the underlying studies agree is precisely
+what determines how much a shared-response claim is worth.
+
+\subsection{Contributions}
+
+\begin{itemize}
+  \item \textbf{An exact reproduction} of the original analysis. The published
+        code targets Python 2.7 with dependencies that no longer install, so
+        the pipeline was reimplemented from source as a specification. All 30
+        case--control comparisons match the published q-values, and both
+        published genus lists reproduce at 100\%.
+
+  \item \textbf{A random-effects re-analysis} that pools standardised effect
+        sizes rather than counting significant studies, and reports
+        between-study heterogeneity ($I^2$)---a quantity absent from every
+        published analysis of this dataset.
+
+  \item \textbf{A demonstrated non-independence problem} in the source data:
+        two datasets share control samples with two others, and removing them
+        costs far more significant genera than removing any random pair.
+
+  \item \textbf{Cross-study classification}, testing whether a model trained on
+        some cohorts generalises to an unseen one---a question the original
+        work never asked---together with a study-of-origin control that
+        quantifies how strongly laboratory protocol is detectable in healthy
+        samples.
+
+  \item \textbf{An unreported implementation error} in the original Stouffer
+        code, which converts a zero-effect q-value into a p-value of exactly
+        zero and inverts at least one genus's reported direction.
+\end{itemize}
+
+\subsection{Assumptions and scope}
+
+This is a re-analysis of existing data, not a new method and not new data
+collection. It inherits the MicrobiomeHD curators' processing decisions: OTU
+clustering, taxonomic assignment and label harmonisation are taken as given.
+Analysis is restricted to the 28 folders and 30 case--control comparisons in
+the original analysis set, so that differences in conclusion are attributable
+to the combining method rather than to a different choice of studies.

@@ -1,0 +1,118 @@
+\section{Methodology}
+
+\subsection{Data}
+
+The MicrobiomeHD database supplies 33 study folders; the original analysis set
+comprises 28. Two folders each yield two case--control comparisons---Schubert's
+cohort contributes both \emph{C.\ difficile} and non-\emph{C.\ difficile}
+diarrhoea against the same controls, and Zhu's contributes both NASH and
+obesity---giving 30 comparisons in total. Both figures are correct and are
+reported together throughout.
+
+After quality filtering and label assignment, 4{,}026 samples remain
+(2{,}210 cases, 1{,}816 controls), with cohorts ranging from 23 to 613
+samples. Diseases number 11 rather than 13, because the original code folds
+both diarrhoeal datasets into a single \texttt{cdi} group before analysis.
+
+\subsection{Reproduction pipeline}
+
+The published code targets Python 2.7 with pinned versions of pandas, scipy,
+statsmodels and scikit-bio that cannot be installed on any current Python
+distribution. It was therefore read as a written specification and
+reimplemented in Python 3.10, with the published outputs as the check.
+
+Per study, in order:
+
+\begin{enumerate}\itemsep2pt
+  \item load the RDP-assigned OTU table and metadata; transpose to
+        samples-in-rows;
+  \item apply the per-dataset sample filter given in the analysis manifest;
+  \item retain samples possessing both 16S data and metadata;
+  \item drop samples with $\leq 100$ total reads;
+  \item drop OTUs with $< 10$ reads in total;
+  \item drop OTUs present in $\leq 1\%$ of samples;
+  \item re-check sample read depth;
+  \item convert to relative abundance (no rarefaction appears anywhere in the
+        original code);
+  \item collapse to genus, discarding taxa without a genus assignment;
+  \item assign case/control status from the harmonised
+        \texttt{DiseaseState} field;
+  \item Kruskal--Wallis test per genus;
+  \item Benjamini--Hochberg correction within the study;
+  \item sign the q-value by
+        $\mathrm{mean}(\text{cases}) - \mathrm{mean}(\text{controls})$.
+\end{enumerate}
+
+Filtering occurs at OTU level \emph{before} the genus collapse; reordering
+these steps changes the results. Two undocumented details were required: one
+dataset stores numeric sample identifiers, which pandas reads as integers
+against a string OTU index, silently discarding every sample; and three
+datasets require label rewriting before case assignment, which is the
+mechanism separating the two comparisons drawn from each shared folder.
+
+\subsection{Effect-size meta-analysis}
+
+The re-analysis branches from step 9. Genus-level \emph{counts} receive a
+pseudocount of 0.5 and a centered log-ratio transform; counts rather than
+relative abundance are used because CLR is scale-invariant whereas an additive
+pseudocount is not. For each genus in each study we record the mean, standard
+deviation and sample size in both groups, from which
+\texttt{statsmodels.effectsize\_smd} yields Hedges' $g$ and its variance.
+Genera are pooled where measured in at least three studies of the relevant
+group, a threshold fixed in advance.
+
+Pooling uses a random-effects model with the Paule--Mandel estimator, chosen
+over DerSimonian--Laird for its behaviour with few studies
+\citep{veroniki2016}; DerSimonian--Laird is reported alongside as a robustness
+check. Both $I^2$ and $\tau^2$ are truncated at zero as convention requires.
+Pooling is performed twice: within each disease, answering which genera
+associate with a specific condition; and across all diseases, which is the
+comparison against the original shared-response claim.
+
+\subsection{Classification}
+
+Genus-level relative abundances form the feature matrix. The per-study
+baseline reproduces the original protocol: a random forest under five-fold
+stratified cross-validation, scored by AUC.
+
+All settings for the transfer analysis are fixed in a single configuration file
+so that every figure and table draws on identical choices; earlier versions
+kept separate dataset lists that drifted apart and reported different AUCs for
+the same disease. Five datasets are excluded and three reserved. Two studies
+(\texttt{ibd\_papa}, \texttt{ibd\_gevers}) have \texttt{nonIBD} rather than
+healthy controls; one (\texttt{cdi\_youngster}) has only four controls, which
+returned a spurious AUC of 1.000; two (\texttt{noncdi\_schubert},
+\texttt{ob\_zhu}) share control samples with another dataset, so holding one out
+still leaves its controls in training. Three cohorts present in MicrobiomeHD but
+never analysed by the original paper (\texttt{crc\_zackular},
+\texttt{ob\_jumpertz}, \texttt{ob\_escobar}) are held out untouched as a
+validation set. This leaves 25 training datasets and 3{,}467 samples
+(1{,}865 sick, 1{,}602 healthy).
+
+Rather than one model per disease, a single \emph{global} sick-versus-healthy
+random forest (300 trees, fixed seed) is trained across all diseases. A genus
+enters the feature set only if it is measured in at least 80\% of training
+datasets, leaving 39 genera; keeping only genera common to every study leaves
+too few, while zero-filling the union lets a model identify a sample's source
+study from which genera are missing. Three evaluations follow. \emph{Leave one
+dataset out} trains on all datasets but one and tests on the held-out one,
+repeated for each. \emph{Leave one disease out} removes every cohort of a
+disease at once, testing whether the model relies on disease-specific
+information. \emph{Held-out validation} trains on the four analysed CRC cohorts
+and tests a CRC-specialist model against the general model on the reserved
+\texttt{crc\_zackular} cohort, which no model has seen. Random forest is
+compared against $L_2$-regularised logistic regression and gradient boosting.
+
+A study-of-origin classifier provides the control. Trained on \emph{control
+samples only}---so that disease cannot serve as a proxy---it predicts which
+sequencing platform, 16S region and extraction protocol a sample came from.
+
+\subsection{Sensitivity analyses}
+
+Four checks were run. Zero replacement was varied between an additive
+pseudocount and multiplicative replacement. The $\tau^2$ estimator was varied
+between Paule--Mandel and DerSimonian--Laird. The two datasets sharing control
+samples with other datasets were removed and the analysis repeated. Because
+removing data reduces power regardless of the reason, that last check is
+accompanied by a control: fifteen trials removing two \emph{randomly chosen}
+datasets, establishing what an ordinary loss of two datasets costs.

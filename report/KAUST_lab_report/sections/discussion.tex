@@ -1,0 +1,101 @@
+\section{Discussion}
+
+\subsection{What the heterogeneity result does and does not show}
+
+Median $I^2$ of 73\% across all pooled genera means high heterogeneity is a
+property of this dataset generally, not a defect peculiar to the original
+paper's conclusions. It would be wrong to claim its findings are uniquely
+fragile.
+
+The defensible claim is narrower and more interesting. The genera designated
+as a shared cross-disease response are the \emph{most} heterogeneous subset
+(84.0\% against 68.2\%). That is a predictable consequence of the selection
+rule rather than a coincidence: requiring significance in two different
+diseases preferentially selects genera behaving inconsistently, because
+inconsistent behaviour across diverse conditions is what makes a genus
+significant in several of them for unrelated reasons.
+
+High heterogeneity does not make the reported genera false. Populations,
+diets, and laboratory protocols genuinely differ, and real biological effects
+can vary in magnitude between settings. What it establishes is that a list
+assembled by counting significant studies conveys more confidence than the
+underlying evidence supports, and that the original method could not have
+revealed this.
+
+\subsection{Two methods, two answers, from one author}
+
+The comparison that requires least interpretation is internal to the original
+work. Vote counting and Stouffer's method are both implemented in the
+published code, both operate on identical per-study results, and they identify
+51 and 111 genera respectively---disagreeing on direction for seven. Before
+effect sizes enter the discussion at all, the choice of combining rule already
+changes the answer.
+
+This mirrors, one level up, the finding of \citet{nearing2022} that
+differential abundance methods disagree across datasets. Here the disagreement
+is between methods for \emph{combining} studies rather than for analysing one.
+
+\subsection{Effect size, not consistency, predicts transferability}
+
+The classification results complicate the expectation drawn from Phase 4.
+Heterogeneity above 70\% suggested models should transfer badly, and the
+general model is indeed weak---mean AUC 0.599, and removing an entire disease
+barely moves it ($-0.017$). But the pattern across diseases does not follow
+$I^2$. CDI has the highest heterogeneity and the best transfer (0.73--0.87);
+HIV has lower heterogeneity and fails below chance. And where a genuine
+disease-specific signal exists, a specialist recovers it: the CRC-specialist
+model reaches 0.763 on a wholly unseen cohort against the general model's 0.653.
+
+What separates the diseases is effect magnitude. CDI yielded 69 significant
+genera under pooling; HIV yielded none. \emph{C.\ difficile} infection is an
+acute condition that disrupts the gut community severely, so its signal survives
+a change of cohort even when inconsistent in detail. A classifier can also
+aggregate many weak features jointly, whereas meta-analysis evaluates each
+genus separately---so the two halves of this study measure genuinely different
+properties, and should not be expected to agree.
+
+\subsection{The HIV inversion}
+
+HIV is the clearest single result. Cross-study AUC falls below chance across
+cohorts and model families, which cannot be attributed to noise or to a
+particular algorithm. The explanation is visible directly in the effect sizes:
+the two largest HIV cohorts are negatively correlated ($r = -0.42$), with 65\%
+of genera disagreeing on direction. A model trained on two cohorts therefore
+learns a pattern that reverses in the third.
+
+The cause is identifiable. The genera that flip---\emph{Prevotella} and its
+enterotype partners---track diet and sexual-behaviour risk group, not the virus.
+Among HIV-negative participants alone, \emph{Bacteroides} differs between risk
+groups at $g = -1.84$ ($p = 0.0001$), larger than and opposite to its apparent
+HIV effect ($g = +0.77$). Cohorts that enrolled different proportions of these
+groups therefore report opposite ``HIV'' signals, and the classifiers are
+detecting the confounder. Three independent lines of evidence agree that no
+virus-specific signature survives: the original paper's own supplementary tables
+list no disease-specific genera for HIV; our pooling finds none significant; and
+classification is anti-predictive. For HIV, the absence of a reproducible
+microbiome signature is a consistent finding rather than a null result.
+
+\subsection{Confounding between study and protocol}
+
+That a classifier identifies the 16S region from healthy samples at 76\%
+accuracy against a 43.8\% baseline demonstrates that laboratory protocol
+leaves a large, learnable signature in exactly the samples where no disease can
+explain it.
+
+This bounds rather than decomposes the problem. Each study contributes one
+disease, so study identity and disease are confounded by construction and
+cannot be separated with this design. The result establishes a ceiling on how
+much of any observed cross-study signal could be technical; it does not
+establish how much actually is. Meta-regression with sequencing platform,
+16S region and extraction protocol as moderators would move from bounding to
+attribution, and is the natural next step.
+
+\subsection{Non-independence as a shared problem}
+
+The finding that removing two datasets sharing control samples costs 28 of 43
+significant genera, against a random-removal median of 41, is a caveat on this
+analysis as much as on the original. The same duplication inflates vote
+counting, since those controls contribute to two datasets there too. It is
+inherited from a design decision in the source database---treating one cohort
+compared against two different patient groups as two independent
+datasets---and any re-analysis of MicrobiomeHD should account for it.

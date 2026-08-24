@@ -1,0 +1,41 @@
+\section{Conclusion}
+
+We reproduced \citet{duvallet2017} exactly---30 of 30 case--control
+comparisons matching the published q-values, and both published genus lists at
+100\%---and then re-analysed the same data by pooling standardised effect sizes
+rather than counting significant studies.
+
+Pooling identifies 43 shared cross-disease genera against the original 51,
+overlapping on 21. More consequentially, it supplies a quantity neither
+original method could: between-study heterogeneity. Median $I^2$ is 73\% across
+all genera and 84\% among those designated shared, so 49 of the original 51
+rest on studies that substantially disagree with one another. A sensitivity
+analysis reduces our own 43 to 15 once two datasets sharing control samples
+with two others are removed---a loss no random pair of removals approached.
+
+Classification tells a consistent story from an independent direction. A general
+cross-cohort model is weak (mean AUC 0.599) and barely uses disease-specific
+information (removing an entire disease changes it by $-0.017$); no alternative
+model family recovers the loss. Yet where a genuine signal exists a specialist
+finds it---a CRC model scores 0.763 on a wholly unseen cohort against the
+general model's 0.653---and where the label is confounded, specialising hurts:
+HIV inverts entirely, performing below chance, traceable to a lifestyle
+confounder in which \emph{Bacteroides} differs by risk group at $g = -1.84$
+among HIV-negative participants, larger than and opposite to the apparent HIV
+effect. From healthy samples alone a classifier identifies the 16S region used
+with 76\% accuracy against a 44\% baseline, showing that laboratory protocol is
+at least as detectable in these data as disease.
+
+We also document an unreported edge case in the original Stouffer
+implementation, which converts a zero-effect q-value into a p-value of exactly
+zero and thereby inverts the reported direction of at least one genus.
+
+The original work is not wrong. Its analysis was standard for its time, its
+numbers reproduce exactly, and the uniform reprocessing it contributed is what
+made this re-analysis feasible at all. The conclusion is narrower and more
+useful than a refutation: vote counting cannot distinguish studies that agree
+from studies that contradict each other, and for a claim about a \emph{shared}
+response across diseases, that distinction is the entire question. Where the
+studies do agree---most clearly \emph{Escherichia/Shigella}, supported by 18
+cohorts with low heterogeneity and a tight confidence interval---pooling states
+the case more strongly than counting ever could.

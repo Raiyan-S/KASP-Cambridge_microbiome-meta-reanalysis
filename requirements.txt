@@ -1,0 +1,31 @@
+# Python environment for the re-analysis.
+#
+# NOT the paper's requirements.txt -- that file is a Python 2.7 environment
+# from 2017 and cannot be installed on any current Python. It is kept in
+# microbiomeHD-master(original)/ for reference only. Do not pip install it.
+#
+# Versions below are pinned to what the reproduction was verified against.
+#
+# Setup:
+#   python -m venv .venv
+#   .venv\Scripts\activate          (Windows)
+#   source .venv/bin/activate       (macOS / Linux)
+#   pip install -r requirements.txt
+
+# --- core: needed for Phase 1 (ingest, QC, genus collapse) and Phase 3 -----
+pandas==2.3.3
+numpy==2.2.6
+scipy==1.15.3           # kruskal
+statsmodels==0.14.6     # multipletests, fdr_bh
+PyYAML==6.0.3           # reading results_folders.yaml
+pyarrow==21.0.0         # parquet caching (replaces the old feather_format)
+
+# --- Phase 5: machine learning --------------------------------------------
+scikit-learn==1.7.2
+
+# --- figures ---------------------------------------------------------------
+matplotlib==3.10.6
+seaborn==0.13.2
+
+# --- optional: nicer notebooks --------------------------------------------
+jupyterlab==4.4.7

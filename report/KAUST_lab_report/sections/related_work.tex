@@ -1,0 +1,57 @@
+\section{Related Work}
+
+\subsection{The original study}
+
+\citet{duvallet2017} assembled the MicrobiomeHD database and analysed 28
+case--control 16S studies spanning ten diseases. Its central methodological
+choice is to analyse each study separately and combine afterwards. Per genus
+per study it applies a Kruskal--Wallis test with Benjamini--Hochberg
+correction within that study, then designates genera disease-specific when
+significant in $\geq 2$ studies of one disease, and shared when significant in
+$\geq 2$ different diseases.
+
+Less prominently, the accompanying code also implements Stouffer's weighted
+$z$-score method, combining per-study p-values weighted by $\sqrt{n}$. This is
+a stronger combining rule than counting and is reproduced here as the
+comparison baseline, since a re-analysis that only outperformed vote counting
+would be answering the weaker challenge. Its output was never published as a
+supplementary file.
+
+Neither method uses effect magnitude, and neither yields a heterogeneity
+estimate.
+
+\subsection{Compositional data and normalisation}
+
+16S abundances are compositional: they are proportions constrained to sum to
+one, so an increase in one taxon forces apparent decreases elsewhere.
+\citet{gloor2017} argue this invalidates analyses treating relative abundances
+as independent quantities, and recommend log-ratio transformations. The
+centered log-ratio (CLR) used here follows that recommendation. The original
+paper used relative abundance without rarefaction; we reproduce it on that
+scale and depart deliberately for the effect-size estimation, reporting the
+consequence.
+
+\subsection{Differential abundance methods disagree}
+
+\citet{nearing2022} compared many differential abundance methods across 38
+datasets and found they frequently identify different taxa from identical
+input. That result is the present study's concern raised one level: if method
+choice changes which taxa are called significant within a study, it should
+also change which are called shared across studies. This work tests that for
+one influential published claim.
+
+\subsection{Meta-analysis methodology}
+
+Combining effect sizes rather than significance is standard in clinical
+evidence synthesis. Under a random-effects model each study has its own true
+effect drawn from a distribution, with between-study variance $\tau^2$;
+$I^2$ expresses the share of observed variation attributable to real
+disagreement rather than sampling error \citep{higgins2002}.
+\citet{veroniki2016} review estimators for $\tau^2$ and recommend
+Paule--Mandel or REML over the older DerSimonian--Laird, which underestimates
+heterogeneity when few studies are available---the regime here, with three to
+five cohorts per disease.
+
+Microbiome-specific tools have since appeared, notably MMUPHin
+\citep{ma2022mmuphin}, which performs batch adjustment and meta-analysis
+jointly. It was not run here; see Section~\ref{sec:limitations}.

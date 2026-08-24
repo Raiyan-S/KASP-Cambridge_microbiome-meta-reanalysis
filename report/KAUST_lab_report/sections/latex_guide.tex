@@ -1,0 +1,163 @@
+\section{Template Features}
+\label{sec:template-features}
+
+This template ships with a set of branded building blocks that use the
+official KAUST / KAUST Academy palette. Use them to make key results and
+messages stand out.
+
+
+
+
+\subsection{Brand Colors}
+The palette is available everywhere in the document:
+\textcolor{kanavy}{\textbf{kanavy}},
+\textcolor{kateal}{\textbf{kateal}},
+\textcolor{kagold}{\textbf{kagold}},
+\textcolor{kaorange}{\textbf{kaorange}},
+\textcolor{kalime}{\textbf{kalime}}, and
+\textcolor{kagray}{\textbf{kagray}}.
+Use them with \verb|\textcolor{kanavy}{...}|.
+
+\subsection{Code Listings}
+For source code, prefer \verb|lstlisting| over \verb|verbatim| — it adds
+syntax highlighting in the template style:
+
+\begin{lstlisting}[language=Python, caption={A minimal training loop.}]
+for epoch in range(num_epochs):
+    for batch in loader:
+        loss = model(batch).loss   # forward pass
+        loss.backward()            # backward pass
+        optimizer.step()
+        optimizer.zero_grad()
+\end{lstlisting}
+
+The corresponding source:
+\begin{verbatim}
+\begin{lstlisting}[language=Python, caption={A minimal training loop.}]
+for epoch in range(num_epochs):
+    ...
+\end{lstlisting}
+\end{verbatim}
+
+\section{LaTeX Quick Reference}
+
+This section gives you the essential LaTeX components to use this template in Overleaf, even if you are new to \LaTeX.
+
+\textbf{Important:} The examples below are shown inside a display wrapper using
+\verb|\begin{verbatim} ... \end{verbatim}| so that you can see the code as-is. \textbf{Do not copy the lines} \texttt{\textbackslash begin\{verbatim\}} \textbf{or} \texttt{\textbackslash end\{verbatim\}} into your document.
+\\ Copy only the code \emph{inside} those boxes.
+
+\subsection{Sections and Subsections}
+Example (copy only the inside code):
+\begin{verbatim}
+\section{Introduction}
+\subsection{Background}
+\subsubsection{Details}
+\end{verbatim}
+
+\subsection{Paragraphs (\texttt{\textbackslash par})}
+In LaTeX, a new paragraph starts when you leave a \emph{blank line}. You can also force a new paragraph with \verb|\par|. Do \emph{not} use \verb|\\| to make paragraphs (that only forces a line break).
+
+Example:
+\begin{verbatim}
+This is paragraph one. It ends here.
+
+This is paragraph two, created by a blank line.
+
+This is paragraph three.\par
+This line starts a new paragraph using \par.
+\end{verbatim}
+
+\subsection{Bold and Italic Text}
+Example:
+\begin{verbatim}
+\textbf{Bold text} and \textit{italic text}.
+\end{verbatim}
+
+\subsection{Lists}
+Example:
+\begin{verbatim}
+\begin{itemize}
+  \item First item
+  \item Second item
+\end{itemize}
+
+\begin{enumerate}
+  \item Step one
+  \item Step two
+\end{enumerate}
+\end{verbatim}
+
+\subsection{Figures}
+Upload the image in Overleaf (left panel \textrightarrow{} \texttt{Files}), then:
+\begin{verbatim}
+\begin{figure}[h]
+  \centering
+  \includegraphics[width=0.6\textwidth]{example.png}
+  \caption{An example figure.}
+  \label{fig:example}
+\end{figure}
+\end{verbatim}
+
+\subsection{Tables}
+Use \texttt{booktabs} rules (\verb|\toprule|, \verb|\midrule|,
+\verb|\bottomrule|) instead of vertical lines — it is the standard in
+modern papers and matches this template:
+\begin{verbatim}
+\begin{table}[h]
+  \centering
+  \caption{An example table.}
+  \label{tab:example}
+  \begin{tabular}{lc}
+    \toprule
+    \textbf{Column 1} & \textbf{Column 2} \\
+    \midrule
+    A & B \\
+    C & D \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+\end{verbatim}
+
+\subsection{Equations}
+\paragraph{Inline math} (for short expressions in a sentence):
+\begin{verbatim}
+Einstein's formula is $E=mc^2$.
+\end{verbatim}
+
+\paragraph{Numbered equation with label and reference}:
+\begin{verbatim}
+\begin{equation}
+  a^2 + b^2 = c^2
+  \label{eq:pyt}
+\end{equation}
+As shown in Eq.~\eqref{eq:pyt}, ...
+\end{verbatim}
+
+\subsection{Citations and References}
+Add entries to \texttt{bibliography.bib} and cite them in text:
+\begin{verbatim}
+According to \cite{smith2024}, ...
+\end{verbatim}
+A minimal \texttt{.bib} entry:
+\begin{verbatim}
+@article{smith2024,
+  title   = {Paper Title},
+  author  = {Smith, A. and Lee, B.},
+  journal = {Journal Name},
+  year    = {2024}
+}
+\end{verbatim}
+
+\subsection{Cross-References}
+Label figures, tables, and sections, then refer to them:
+\begin{verbatim}
+See Figure~\ref{fig:example} and Table~\ref{tab:example}.
+\end{verbatim}
+
+\subsection{Compile and Troubleshoot}
+\begin{itemize}
+  \item Click \textbf{Recompile} often.
+  \item If something fails to compile, check for missing braces \verb|{}| or a stray \verb|$|.
+  \item Do not paste the \verb|\begin{verbatim} ... \end{verbatim}| lines into your real content.
+\end{itemize}

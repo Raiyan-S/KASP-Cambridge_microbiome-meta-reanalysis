@@ -1,0 +1,48 @@
+%%=====================================================================
+%%  KAUST Academy Technical Report — main.tex
+%%=====================================================================
+\documentclass[11pt]{kaustacademy}
+
+\addbibresource{bibliography.bib}
+
+%---------------------------- Metadata --------------------------------
+\ttitle{Counting Studies Versus Combining Them: \\Effect-Size Meta-Analysis and
+Cross-Study Classification \\of 28 Case--Control Gut Microbiome Studies}
+\shorttitle{Counting Studies Versus Combining Them}
+
+% Logos: KAUST Academy logo first, then KAUST logo.
+\setacademylogo{logos/KAUST_Academy_Logo.png}
+\setkaustlogo{logos/KAUST_Logo.png}
+
+% Participants: one \studentinfo per student, then the mentor(s).
+\participants{
+    \studentinfo{Raiyan Subedar}{rayan.subedarLive@gmail.com}
+    \mentorinfo{Hugo Tavares}{KAUST Academy Bioinformatics Program}
+}
+
+% Cover metadata lines (leave any of them empty to hide the line).
+\reportdate{\today}
+\coderepo{https://github.com/YOURUSERNAME/microbiome-meta-reanalysis}
+\projectpage{}
+
+% Abstract (shown in the rounded box on the cover page).
+\reportabstract{\input{sections/abstract}}
+
+\begin{document}
+
+\buildcover     % branded cover: logos, title, authors, abstract, links
+\buildmargins   % headers/footers for the rest of the document
+\toc            % table of contents
+
+%--------------------------- Report body ------------------------------
+\input{sections/introduction}
+\input{sections/related_work}
+\input{sections/methodology}
+\input{sections/results}
+\input{sections/discussion}
+\input{sections/limitations_future_work}
+\input{sections/conclusion}
+
+\printbibliography[heading=bibintoc]
+
+\end{document}

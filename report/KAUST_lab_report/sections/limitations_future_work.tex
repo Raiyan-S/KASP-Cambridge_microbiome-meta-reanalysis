@@ -1,0 +1,72 @@
+\section{Limitations and Future Work}
+\label{sec:limitations}
+
+\subsection{Limitations}
+
+\paragraph{One disease dominates.} Of 91 significant genera identified within
+diseases, 69 come from CDI alone; obesity contributed one and HIV none.
+Statements about ``disease in general'' are therefore substantially statements
+about \emph{C.\ difficile} infection, an acute condition with unusually large
+effects.
+
+\paragraph{Study and disease are confounded by construction.} Each study
+contributes a single disease, so ``this genus responds to disease'' cannot be
+fully separated from ``this laboratory's protocol produces this reading.'' The
+study-of-origin classifier bounds this contribution but cannot resolve it.
+
+\paragraph{Transform dependence.} $I^2$ is computed on CLR-transformed
+abundances. Linear rescaling cannot affect it---Hedges' $g$ is already
+standardised, and z-scoring within studies leaves both $g$ and $I^2$ unchanged
+to floating-point precision. A non-linear transform can, however: for
+\emph{Fusobacterium} in colorectal cancer, $I^2$ is 80.9\% on the CLR scale and
+36.0\% on relative abundance. A systematic comparison across all genera was not
+completed and is the most significant outstanding check.
+
+\paragraph{Few studies per genus.} Most genera identified as both significant
+and consistent rest on the minimum three studies. An $I^2$ of zero at $k = 3$
+more often reflects insufficient power to detect disagreement than genuine
+agreement. Only \emph{Escherichia/Shigella} ($k = 18$) is supported by enough
+cohorts for its low heterogeneity to be persuasive.
+
+\paragraph{Conservative feature selection in classification.} Only genera
+present in at least 80\% of training datasets enter the global model---39 of
+roughly 290, and as few as 26 for the held-out validation cohorts. This avoids
+a model identifying its training cohorts from missing values, but discards
+genera that may be informative where measured.
+
+\paragraph{Fixed hyperparameters.} Model hyperparameters were left at defaults
+rather than tuned within each training fold. Nested cross-validation would be
+more rigorous, though with three to five cohorts per disease the inner folds
+become very small.
+
+\paragraph{Checks that came back negative.} Two sensitivity analyses found no
+effect and are reported for completeness. Varying zero replacement between an
+additive pseudocount and multiplicative replacement left Hedges' $g$ correlated
+at 0.9924 with a median absolute difference of 0.018. Substituting
+DerSimonian--Laird for Paule--Mandel did not change any conclusion.
+
+\subsection{Future work}
+
+\paragraph{Transform sensitivity.} Recompute the cross-disease pooling on
+relative abundance and compare the $I^2$ distributions directly. This is the
+one outstanding check capable of qualifying the central result, and should
+precede any further extension.
+
+\paragraph{Meta-regression.} Adding sequencing platform, 16S region and
+extraction protocol as moderators would convert the heterogeneity finding from
+a bound into an attribution---stating what fraction of between-study variation
+is explained by named technical variables rather than only that technical
+variables are detectable.
+
+\paragraph{An established-tool comparison.} MMUPHin \citep{ma2022mmuphin}
+performs batch adjustment and meta-analysis jointly and would provide
+independent validation of a pipeline implemented here from first principles.
+Its batch-adjustment function is arguably the more relevant of the two, given
+the confounding discussed above.
+
+\paragraph{Revisiting excluded samples.} The original label lists discard 359
+overweight participants as neither case nor control. Obesity has the most
+cohorts and thus the greatest influence on pooled cross-disease estimates,
+making this the one excluded group whose inclusion could plausibly alter the
+result. Any such analysis must apply the widened definition to every obesity
+cohort simultaneously.

@@ -1,0 +1,239 @@
+\section{Results}
+
+\subsection{The reproduction is exact}
+
+Reproduction quality sets the ceiling on everything that follows: a difference
+in conclusions is only interpretable if the baseline is known to be correct.
+
+All 30 case--control comparisons reproduce the published per-study q-values,
+agreeing to a relative tolerance of $10^{-6}$ with a maximum absolute
+difference of $5.0 \times 10^{-13}$---the precision at which the published
+file was written, not a computational disagreement. Applying the original
+counting rules to those q-values reproduces both published genus lists
+exactly, including the headline 24 health-associated, 20 disease-associated
+and 7 mixed genera.
+
+\begin{table}[h]
+\centering
+\caption{Reproduction of the published analysis. Exact agreement across every
+check.}
+\label{tab:reproduction}
+\begin{tabular}{lcc}
+\toprule
+\textbf{Check} & \textbf{Result} & \textbf{Target} \\
+\midrule
+Per-study q-values      & 30 / 30 datasets & exact \\
+Agreement at $10^{-6}$  & 100\%            & --- \\
+Disease-specific genera & 100\%            & published list \\
+Shared genera           & 100\%            & 24 / 20 / 7 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{An error in the published Stouffer implementation}
+
+The original Stouffer script converts signed two-sided q-values into
+one-sided p-values. When a study's effect is exactly zero the stored q-value
+is exactly zero, and the conversion returns a one-sided p-value of zero,
+giving an infinite $z$-score that dominates the weighted sum. Eleven cells
+across ten genera are affected. At least one genus, \emph{Porphyromonas}, is
+reported in the opposite direction as a consequence: five studies place it
+higher in disease, but a single zero-effect cell drives the combined result to
+health-associated. The corresponding vote-counting code guards against the
+same case explicitly; the Stouffer script does not.
+
+\subsection{Pooling effect sizes gives a different answer}
+
+Figure~\ref{fig:concept} illustrates the mechanism. Random-effects pooling
+identifies 43 shared genera against the original 51, with substantial but
+incomplete overlap: 21 genera are called shared by both methods, 30 by
+counting alone and 22 by pooling alone.
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=\linewidth]{figures/fig1_concept_vote_vs_pool.pdf}
+\caption{Why counting significant studies loses information. Four studies find
+the same modest effect; each is individually non-significant, so vote counting
+records zero votes and the genus is never reported. Pooling the same effect
+sizes yields a clearly significant result.}
+\label{fig:concept}
+\end{figure}
+
+\begin{table}[h]
+\centering
+\caption{Genera identified as a shared cross-disease response, by combining
+method. All three operate on identical per-study results; the differences are
+entirely methodological.}
+\label{tab:methods}
+\begin{tabular}{lcl}
+\toprule
+\textbf{Method} & \textbf{Shared genera} & \textbf{Breakdown} \\
+\midrule
+Vote counting (original)      & 51  & 24 health, 20 disease, 7 mixed \\
+Stouffer (original)           & 111 & --- \\
+Random-effects pooling (ours) & 43  & 12 health, 31 disease \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{The studies substantially disagree}
+
+The quantity unavailable to either original method is heterogeneity. Median
+$I^2$ is 73.4\% across all pooled genera, indicating that most of the variation
+between studies is real disagreement rather than sampling noise.
+
+Critically, heterogeneity is \emph{higher} among the genera the original paper
+designates as shared: median $I^2$ of 84.0\% versus 68.2\% for the remainder,
+with 49 of the 51 exceeding 50\% (Figure~\ref{fig:sharedgenera}). This follows
+from the counting rule itself---a genus qualifies by reaching significance in
+two different diseases, which is most easily achieved when results are
+inconsistent.
+
+High heterogeneity is not an artefact of small study counts: the correlation
+between $I^2$ and the number of contributing studies is 0.081.
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.72\linewidth]{figures/fig2_shared_genera_i2.pdf}
+\caption{Every genus the original paper designates as a shared cross-disease
+response, ranked by between-study heterogeneity. Only
+\emph{Escherichia/Shigella} shows low disagreement.}
+\label{fig:sharedgenera}
+\end{figure}
+
+\subsection{Study agreement varies sharply by disease}
+
+Comparing effect sizes between cohorts of the same disease
+(Figure~\ref{fig:agreement}) shows CDI, CRC and obesity cohorts positively
+correlated ($r = +0.39$, $+0.30$, $+0.27$), while HIV cohorts are
+\emph{negatively} correlated ($r = -0.19$ averaged pairwise, reaching $-0.42$
+between the two largest). The HIV studies find opposite effects for the same
+bacteria.
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=\linewidth]{figures/fig4_disease_agreement.pdf}
+\caption{Effect-size agreement between two cohorts of the same disease, one
+point per genus. Three diseases show positive agreement; HIV is inverted.}
+\label{fig:agreement}
+\end{figure}
+
+Figure~\ref{fig:hiv} shows the HIV case in detail. Were the two cohorts in
+agreement, points would lie along the rising diagonal; instead 65\% of genera
+are assigned opposite directions by the two studies.
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.62\linewidth]{figures/fig3_hiv_inversion.pdf}
+\caption{Effect sizes for the same genera in the two largest HIV cohorts. The
+dashed line marks where points would fall if the studies agreed; the solid
+line is the observed trend.}
+\label{fig:hiv}
+\end{figure}
+
+\subsection{The HIV inversion is a lifestyle confounder, not the virus}
+
+The genera that flip direction between HIV cohorts---\emph{Prevotella},
+\emph{Alloprevotella}, \emph{Catenibacterium}---are markers of an enterotype
+that tracks diet and sexual-behaviour risk group rather than HIV itself. Testing
+this directly, among HIV-\emph{negative} participants alone (on the original
+paper's sample set), \emph{Bacteroides} differs between risk groups at
+Hedges' $g = -1.84$ ($p = 0.0001$) and \emph{Prevotella} at $g = +1.13$
+($p < 0.001$). The apparent effect of HIV status on the same genera is smaller
+and mostly non-significant---\emph{Prevotella} $g = -0.43$ ($p = 0.06$)---and,
+for \emph{Bacteroides}, points the opposite way ($g = +0.77$). Because cohorts
+enrolled different proportions of these risk groups, the ``HIV signal'' points
+in different directions in different studies. What the classifiers detect is the
+confounder, which is why a model trained on two cohorts reverses on the third.
+
+Two datasets share control samples with two others: the Schubert pair share
+154 controls and the Zhu pair share 16. Meta-analysis assumes independence.
+
+Removing the duplicates reduces significant genera from 43 to 15, while
+effect sizes themselves barely change (correlation 0.983)---the signature of
+duplicated evidence inflating apparent precision rather than altering
+estimates. Fifteen control trials removing two randomly chosen datasets
+instead yielded a median of 41 significant genera (range 21--47), and no trial
+fell to 15 or below. The loss is specific to the non-independence, not to the
+reduction in data.
+
+\begin{table}[h]
+\centering
+\caption{Sensitivity to non-independent datasets, with a random-removal
+control establishing the ordinary cost of losing two datasets.}
+\label{tab:sensitivity}
+\begin{tabular}{lcc}
+\toprule
+\textbf{Analysis} & \textbf{Datasets} & \textbf{Significant genera} \\
+\midrule
+Main analysis                     & 27 & 43 \\
+Duplicated pair removed           & 25 & 15 \\
+Random pair removed (median of 15)& 25 & 41 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{A general classifier exists but is weak}
+
+The per-study random forest baseline reproduces the published AUCs with
+correlation 0.933 and mean absolute difference 0.038. Exact agreement is
+unattainable for a stochastic method across a decade of library versions;
+disagreements concentrate in the smallest cohorts and where the published AUC
+was already near chance.
+
+The single global sick-versus-healthy model achieves a mean AUC of only
+\textbf{0.599} across the 25 held-out datasets. Removing an entire disease from
+training changes performance by only $-0.017$ on average
+(Table~\ref{tab:classification})---not statistically distinguishable from
+zero---so the model was never relying on disease-specific information: it works
+where any disrupted gut is easy to spot and fails otherwise. \emph{C.\
+difficile} infection, the most disturbed community in the data, is the clear
+exception, transferring at AUC 0.73--0.87; HIV falls below chance.
+
+\begin{table}[h]
+\centering
+\caption{Global-model transfer by disease. \emph{Leave-one-dataset-out} tests
+on an unseen cohort of the same disease; \emph{leave-one-disease-out} removes
+every cohort of that disease from training. A value of 0.5 is chance.}
+\label{tab:classification}
+\begin{tabular}{lccc}
+\toprule
+\textbf{Disease} & \textbf{Leave-dataset-out} & \textbf{Leave-disease-out} & \textbf{Change} \\
+\midrule
+CDI      & 0.759 & 0.733 & $-0.026$ \\
+IBD      & 0.662 & 0.708 & $+0.046$ \\
+Obesity  & 0.574 & 0.608 & $+0.035$ \\
+CRC      & 0.535 & 0.505 & $-0.030$ \\
+HIV      & 0.609 & 0.489 & $-0.120$ \\
+\midrule
+\textbf{Mean (all)} & \multicolumn{2}{c}{\textbf{0.599}} & \textbf{$-0.017$} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+No model family rescues performance: random forest averages 0.599, gradient
+boosting 0.566 and logistic regression 0.550. Substantially different
+algorithms occupy a narrow band, indicating the limiting factor is the data
+rather than the model, and restricting the features to the eleven meta-analysis
+genera does not help (0.583).
+
+\subsection{Where real biology exists, a specialist finds it}
+
+The weakness of the general model is not the whole story. On the reserved
+\texttt{crc\_zackular} cohort---60 people from a study the original paper never
+analysed and no model here has seen---a CRC-specialist random forest reaches
+AUC \textbf{0.763} (95\% CI 0.63--0.88), while the general model manages only
+0.653 on the same people. Colorectal cancer carries a genuine, transferable
+signature, driven by the oral-associated genera raised in tumour tissue, and a
+model built for it recovers that signature where a one-size model dilutes it.
+The two clouds of predicted scores overlap substantially: this is a
+population-level association, not a diagnostic test.
+
+\subsection{Laboratory protocol is strongly detectable}
+
+Trained on healthy control samples alone, where no disease is present to serve
+as a proxy, a classifier identifies the 16S region used with 76.3\% accuracy
+across nine classes against a 43.8\% baseline, and the sequencing platform with
+81.3\% against 53.6\%. Technical provenance is at least as detectable in these
+data as disease status, which bounds how much of any cross-study signal could
+be biological.

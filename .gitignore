@@ -1,0 +1,71 @@
+# ---------------------------------------------------------------------------
+# Environments
+# ---------------------------------------------------------------------------
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.ipynb_checkpoints/
+
+# Editor / OS cruft
+.DS_Store
+.vscode/
+.idea/
+*~
+tempCodeRunnerFile.*
+.~lock.*#
+
+# ---------------------------------------------------------------------------
+# Data — too large and/or not ours to redistribute.
+# See data/README.md for how to obtain it. Keep the folder READMEs tracked.
+# ---------------------------------------------------------------------------
+data/raw/
+data/interim/
+data/not_used_raw*/
+!data/README.md
+
+# ---------------------------------------------------------------------------
+# Generated outputs — reproduced by the pipeline, not version-controlled.
+# Run src/00_MAIN_pipeline.ipynb (or notebook 12 + 13) to regenerate.
+# ---------------------------------------------------------------------------
+figures/
+results/
+
+# ---------------------------------------------------------------------------
+# Third-party / copyrighted material — do not redistribute.
+# ---------------------------------------------------------------------------
+reference/*.pdf
+reference/course_material/
+microbiomeHD-master(original)/
+poster/reference_posters/
+
+# ---------------------------------------------------------------------------
+# Poster build artefacts and scratch previews
+# ---------------------------------------------------------------------------
+poster/assets/.cache/
+poster/_*.jpg
+poster/_*.png
+poster/*preview*.jpg
+poster/methods_pipeline*.pptx
+
+# LaTeX build artefacts (keep .tex/.bib/.cls, drop the rest)
+*.aux
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.toc
+*.bbl
+*.bcf
+*.blg
+*.run.xml
+*.synctex.gz
+*.tmp
+report/*.zip
+
+# Large binaries that slip through (safety net; poster PDF/PPTX are allow-listed below)
+*.bam
+*.fastq
+*.fastq.gz
