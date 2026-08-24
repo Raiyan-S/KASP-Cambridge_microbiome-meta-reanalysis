@@ -12,6 +12,42 @@ cohorts works on a cohort it has never seen.
 
 ---
 
+## The poster
+
+![Counting studies vs. combining them — the conference poster](poster/poster.png)
+
+The full-resolution poster is [`poster/Raiyan_Subedar_Poster.pdf`](poster/Raiyan_Subedar_Poster.pdf),
+and the accompanying write-up is [`report/KAUST_lab_report.pdf`](report/KAUST_lab_report.pdf).
+
+The poster makes one argument: whether a shared microbiome signature is real
+depends on whether the studies behind it agree, and counting significant results
+cannot tell you that. It reads left to right in six panels.
+
+**Panels 1–2** set up the question and the method — the same 28 studies combined
+two ways: counting significant hits gives 51 "shared" genera, while pooling
+effect sizes with a measure of between-study disagreement (I²) gives 43,
+overlapping the original 51 on only 21.
+
+**Panel 3 (Figure 2)** shows the biology — illness broadly means losing
+beneficial fermenters and gaining oral/opportunistic taxa, most strongly in
+*C. difficile* — and the catch: the genera the original paper called "shared"
+are the ones whose studies agree *least*.
+
+**Panel 4 (Figure 3)** shows that disagreement directly, cohort by cohort. The
+clearest case is HIV, where two studies of the same disease move in opposite
+directions on whether diversity even rises or falls, both significantly.
+
+**Panel 5 (Figure 4)** is the honest test of transfer: a colorectal-cancer
+model reaches AUC 0.76 on 60 people from a cohort the original paper never
+analysed and no model here had seen, while a general "sick vs healthy" model
+manages 0.65 — real, transferable biology where it exists.
+
+**Panel 6 (Figure 5)** explains why CRC transfers and HIV does not: CRC's genera
+point the same way across every cohort, while HIV's reverse between cohorts —
+the mark of a lifestyle confounder rather than the virus.
+
+---
+
 ## Start here
 
 ```bash
