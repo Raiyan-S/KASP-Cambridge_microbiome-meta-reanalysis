@@ -105,7 +105,9 @@ separately — see the note above and `.gitignore`.
 ├── figures/                    generated figures                    (not in repo)
 ├── results/                    generated tables (TSV/parquet)       (not in repo)
 ├── docs/                       written material (see below)
-├── report/KAUST_lab_report/    the LaTeX report
+├── report/
+│   ├── KAUST_lab_report.pdf     the compiled report
+│   └── KAUST_lab_report/        its LaTeX source
 ├── reference/                  paper, supplement, course notes       (not in repo)
 └── microbiomeHD-master(original)/   the authors' own repository      (not in repo)
 ```
