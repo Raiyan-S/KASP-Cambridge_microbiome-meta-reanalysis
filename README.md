@@ -46,6 +46,37 @@ run.
 
 ---
 
+## Run with Docker
+
+If you would rather not manage a Python environment, a `Dockerfile` and
+`docker-compose.yml` provide the pinned environment ready to run.
+
+```bash
+# 1. download the raw data into ./data/raw  (see data/README.md)
+# 2. build the image and start Jupyter Lab
+docker compose up --build
+# 3. open the link it prints, or go to:
+#    http://localhost:8888/lab
+```
+
+The whole project directory is mounted into the container, so the data you
+downloaded on the host is visible inside it, and everything the pipeline
+generates (`figures/`, `results/`, `data/interim/`) is written straight back to
+your host. Edits to the code take effect without rebuilding.
+
+Without Compose:
+
+```bash
+docker build -t microbiome-meta-reanalysis .
+docker run --rm -p 8888:8888 -v "$(pwd)":/project microbiome-meta-reanalysis
+```
+
+The image contains only the environment and code (~1 GB); the raw data is never
+copied into it. Jupyter runs with authentication disabled for convenient local
+use — do not publish that port to an untrusted network.
+
+---
+
 ## What is where
 
 Items marked *(not in repo)* are reproduced by the pipeline or downloaded

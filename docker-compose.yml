@@ -1,0 +1,19 @@
+# Convenience wrapper around the Dockerfile.
+#
+#   docker compose up --build      # build the image and start Jupyter Lab
+#   open http://localhost:8888/lab
+#
+# The whole project directory is bind-mounted, so:
+#   * the raw data you downloaded into ./data/raw is visible inside the container
+#   * generated figures/, results/ and data/interim/ persist back to your host
+#   * edits to the code take effect without rebuilding
+services:
+  jupyter:
+    build: .
+    image: microbiome-meta-reanalysis
+    container_name: microbiome-meta-reanalysis
+    ports:
+      - "8888:8888"
+    volumes:
+      - .:/project
+    working_dir: /project

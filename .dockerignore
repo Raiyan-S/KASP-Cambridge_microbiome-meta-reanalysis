@@ -1,0 +1,40 @@
+# Keep the build context small: exclude everything the image doesn't need.
+.git
+.gitignore
+.venv/
+**/__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+
+# Large external data — mounted at runtime, never copied into the image
+data/raw/
+data/interim/
+data/not_used_raw*/
+
+# Generated outputs — reproduced inside the container
+figures/
+results/
+
+# Third-party / copyrighted / heavy material not needed to run the pipeline
+reference/*.pdf
+reference/course_material/
+microbiomeHD-master(original)/
+poster/reference_posters/
+poster/assets/.cache/
+poster/_*.jpg
+poster/_*.png
+poster/*preview*.jpg
+
+# LaTeX build artefacts
+*.aux
+*.fdb_latexmk
+*.fls
+*.log
+*.synctex.gz
+*.tmp
+report/*.zip
+
+# OS / editor cruft
+.DS_Store
+.vscode/
+.idea/
